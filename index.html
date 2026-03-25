@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Ghzali 💙</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #0a1a33;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+
+/* Stars */
+.star {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity: 0.2;}
+  to {opacity: 1;}
+}
+
+/* Animals */
+#cat {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  font-size: 40px;
+}
+#dog {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  font-size: 50px;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  animation: float 4s linear forwards;
+}
+
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+/* Counter */
+#counter {
+  margin-top: 20px;
+}
+
+/* Sections */
+.section {
+  display: none;
+  padding: 20px;
+}
+
+/* Fail face */
+#fail {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 50px;
+  display: none;
+}
+
+/* Hold button */
+#holdBtn {
+  margin-top: 20px;
+  padding: 15px 30px;
+  background: #6ea8ff;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+#loveMsg {
+  display: none;
+  font-size: 22px;
+  margin-top: 15px;
+}
+
+/* Letter background */
+.letter-bg {
+  background: url('download.jpg') no-repeat center center fixed;
+  background-size: cover;
+  transition: background 1s ease;
+}
+
+/* Floating hearts for letter */
+.letter-heart {
+  position: absolute;
+  font-size: 25px;
+  animation: floatLetter 4s linear forwards;
+}
+
+@keyframes floatLetter {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+/* Flower animation */
+.flower {
+  position: absolute;
+  font-size: 35px;
+  animation: popFlower 2s ease forwards;
+}
+
+@keyframes popFlower {
+  0% {transform: scale(0);}
+  50% {transform: scale(1.3);}
+  100% {transform: scale(1);}
+}
+
+/* Candle */
+#candleSection {
+  margin-top: 20px;
+}
+#candle {
+  font-size: 80px;
+}
+#blowText {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+#countdown {
+  font-size: 30px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Catch the hearts sweetie 💙</h1>
+<p id="counter">0 / 3</p>
+
+<div id="cat">🐱</div>
+<div id="dog">🐶</div>
+<div id="fail">😝</div>
+
+<div id="letter" class="section">
+<p>
+happy birthday to the love of my life I loveeeee you like it never did it's <br>super warm to know that i have a sweet a kind man like you i appreciate everything you did to me cuz Mohamed you have everything i want in a man and even more 💙<br><br>
+You gonna turn 22 yeyy congratulations sweetie <br>i will celebrate it properly when you come <br>ofc and take your time im always waiting for youuuu i loveeee youuu alotttt ya zin ta3i 💙
+</p>
+</div>
+
+<div id="memories" class="section">
+<p>
+🎬 Cinema nights… 🌊 Beach… 🌸 Flowers…<br>
+Every moment with you is my favorite 💙
+</p>
+</div>
+
+<div id="final" class="section">
+<div style="font-size:80px;">💐</div>
+<audio id="song" controls>
+  <source src="فيروز.mp3" type="audio/mpeg">
+</audio>
+<br><br>
+<button id="holdBtn">Hold me 💙</button>
+<p id="loveMsg">I love you forever Ghzali 💙</p>
+
+<div id="candleSection" class="section">
+  <div id="blowText">Blow!</div>
+  <div id="candle">🕯️</div>
+  <div id="countdown"></div>
+</div>
+</div>
+
+<script>
+let count = 0;
+
+/* Stars */
+for(let i=0;i<80;i++){
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random()*100+"vw";
+  star.style.top = Math.random()*100+"vh";
+  document.body.appendChild(star);
+}
+
+/* Hearts */
+function createHeart(){
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💙";
+  heart.style.left = Math.random()*100+"vw";
+
+  heart.onclick = function(){
+    heart.remove();
+    count++;
+    document.getElementById("counter").innerText = count+" / 3";
+
+    if(count===1){
+      document.getElementById("letter").style.display="block";
+      document.body.classList.add('letter-bg');
+
+      // floating hearts
+      for(let i=0;i<10;i++){
+        let h = document.createElement("div");
+        h.className = "letter-heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random()*100+"vw";
+        document.body.appendChild(h);
+        setTimeout(()=>{h.remove()},4000);
+      }
+
+      // floating flowers
+      for(let i=0;i<8;i++){
+        let f = document.createElement("div");
+        f.className = "flower";
+        f.innerHTML = "🌸";
+        f.style.left = Math.random()*100+"vw";
+        f.style.top = Math.random()*50+"vh";
+        document.body.appendChild(f);
+        setTimeout(()=>{f.remove()},2000);
+      }
+    }
+    if(count===2) document.getElementById("memories").style.display="block";
+    if(count===3){
+      document.getElementById("final").style.display="block";
+      document.getElementById("song").play();
+      document.getElementById("candleSection").style.display="block";
+      startCandle();
+    }
+  };
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    if(document.body.contains(heart)){
+      heart.remove();
+      showFail();
+    }
+  },3500);
+}
+
+/* Fail face */
+function showFail(){
+  let f=document.getElementById("fail");
+  f.style.display="block";
+  setTimeout(()=>{f.style.display="none";},800);
+}
+
+setInterval(createHeart,900);
+
+/* Hold to reveal */
+let holdTimer;
+let btn=document.getElementById("holdBtn");
+btn.onmousedown=()=>{
+  holdTimer=setTimeout(()=>{
+    document.getElementById("loveMsg").style.display="block";
+  },1500);
+};
+btn.onmouseup=()=>clearTimeout(holdTimer);
+btn.onmouseleave=()=>clearTimeout(holdTimer);
+
+/* Candle countdown */
+function startCandle(){
+  let count=1;
+  const countdownEl=document.getElementById("countdown");
+  const candleEl=document.getElementById("candle");
+  const blowText=document.getElementById("blowText");
+
+  const interval=setInterval(()=>{
+    if(count<=3){
+      countdownEl.innerText=count;
+      count++;
+    } else {
+      clearInterval(interval);
+      // Candle blows out
+      candleEl.innerText="🕯️";
+      countdownEl.innerText="";
+      blowText.innerText="💨✨";
+    }
+  },1000);
+}
+</script>
+
+</body>
+</html>
